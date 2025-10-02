@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body_block %}
+<main class="main">
+
+{% if about %}
+<!-- About Start -->
+<div class="about wow fadeInUp" data-wow-delay="0.1s">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-5 col-md-6">
+                <div class="about-img">
+                    <img src="{{ about.image }}" alt="Image" style="width: 400px; height: 400px">
+                </div>
+            </div>
+            <div class="col-lg-7 col-md-6">
+                <div class="section-header text-left">
+                    <p>{{ about.name }}</p>
+                    <p>{{ about.role }}</p>
+                </div>
+                <div class="about-text">
+                    <p>
+                        {{ about.description }}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- About End -->
+{% else %}
+No access
+{% endif %}
+
+  <!-- Team Section -->
+  <section id="team" class="team section">
+
+    <!-- Section Title -->
+    <div class="container section-title" data-aos="fade-up">
+      <div class="section-title-container d-flex align-items-center justify-content-between">
+        <h2>Team</h2>
+        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+      </div>
+    </div><!-- End Section Title -->
+
+    <div class="container">
+      <div class="row gy-4">
+        {% if abouts %}
+        {% for acc in abouts %}
+        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="team-member d-flex align-items-start">
+            <div class="pic">
+              <a href="{% url 'about_detail' pk=acc.pk %}">
+                <img src="{{ acc.image }}" class="img-fluid" alt="">
+              </a>
+            </div>
+            <div class="member-info">
+              <h4>{{ acc.name }}</h4>
+              <span>{{ acc.role }}</span>
+              <p>{{ acc.description }}</p>
+              <div class="social">
+                <a href=""><i class="bi bi-twitter-x"></i></a>
+                <a href=""><i class="bi bi-facebook"></i></a>
+                <a href=""><i class="bi bi-instagram"></i></a>
+                <a href=""><i class="bi bi-linkedin"></i></a>
+              </div>
+            </div>
+          </div>
+        </div><!-- End Team Member -->
+        {% endfor %}
+        {% else %}
+        <p>No Access Team</p>
+        {% endif %}
+      </div>
+    </div>
+
+  </section><!-- /Team Section -->
+
+</main>
+{% endblock %}
